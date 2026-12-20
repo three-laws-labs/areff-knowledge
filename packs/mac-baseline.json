@@ -1,6 +1,6 @@
 {
   "pack": "mac-baseline",
-  "version": 1,
+  "version": 2,
   "issued": "2026-12-20",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
@@ -122,7 +122,9 @@
             "medium",
             "high"
           ]
-        }
+        },
+        "managed_marker": "/Library/Managed Preferences/com.apple.SoftwareUpdate.plist",
+        "managed_note": "Your organization manages this Mac's updates, so only its administrator can change them."
       }
     },
     {
@@ -597,7 +599,8 @@
             "medium",
             "high"
           ]
-        }
+        },
+        "opt_in": true
       }
     },
     {
@@ -662,7 +665,8 @@
             "medium",
             "high"
           ]
-        }
+        },
+        "opt_in": true
       }
     },
     {
@@ -728,7 +732,8 @@
             "medium",
             "high"
           ]
-        }
+        },
+        "opt_in": true
       }
     },
     {
@@ -793,7 +798,8 @@
             "medium",
             "high"
           ]
-        }
+        },
+        "opt_in": true
       }
     },
     {
@@ -820,7 +826,7 @@
       },
       "default": {
         "steps": [
-          "Open System Settings, then General, then AirDrop & Handoff.",
+          "Open System Settings, then General, then AirDrop & Continuity.",
           "Set AirDrop to Contacts Only.",
           "Come back and click “I've done it — check again”."
         ],
@@ -848,7 +854,7 @@
         "action": "mac-airdrop-contacts",
         "label": "Set it for me",
         "consent": "Areff will set AirDrop to Contacts Only. This is your own setting, so macOS doesn't need your password for it. Afterwards Areff reads the setting again to confirm it, and lists the change in History.",
-        "undo": "System Settings › General › AirDrop & Handoff",
+        "undo": "System Settings › General › AirDrop & Continuity",
         "when": {
           "levels": [
             "verified"
