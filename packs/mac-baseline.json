@@ -1,0 +1,971 @@
+{
+  "pack": "mac-baseline",
+  "version": 1,
+  "issued": "2026-12-20",
+  "publisher": "Three Laws Labs",
+  "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
+  "source": {
+    "catalog": "three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md",
+    "revision": "9effc3700a07cd819602393455efcc59247c0be0"
+  },
+  "settings": [
+    {
+      "id": "mac-disk-encryption",
+      "version": "1.0",
+      "source": "Foundation procedure catalog MAC-03 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn on FileVault disk encryption on this Mac",
+      "action": "Turn on FileVault",
+      "terms": [
+        "FileVault",
+        "disk encryption",
+        "encrypted disk",
+        "lost or stolen Mac"
+      ],
+      "effort_minutes": 5,
+      "why": "This Mac holds your mail, passwords and browser sign-ins. FileVault keeps that data unreadable if the Mac is lost or stolen.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read directly from macOS with 'fdesetup status'."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then Privacy & Security, then FileVault.",
+          "Click Turn On and store the recovery key somewhere safe, not only on this Mac.",
+          "Come back and rescan to verify."
+        ],
+        "links": [
+          {
+            "label": "Apple: FileVault",
+            "url": "https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "control": "MAC-03",
+      "probe": "filevault",
+      "good": [
+        "on"
+      ],
+      "severity": "high",
+      "titles": {
+        "on": "FileVault is on for this Mac",
+        "off": "FileVault is off for this Mac"
+      },
+      "unknown": "FileVault status"
+    },
+    {
+      "id": "mac-security-updates",
+      "version": "1.0",
+      "source": "Foundation procedure catalog MAC-01 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Install security updates automatically",
+      "action": "Turn on automatic updates",
+      "terms": [
+        "software update",
+        "security updates",
+        "automatic updates",
+        "macOS update"
+      ],
+      "effort_minutes": 2,
+      "why": "Most attacks on Macs use flaws that Apple has already fixed. Automatic security responses and system files close them without waiting for you.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from /Library/Preferences/com.apple.SoftwareUpdate. Missing keys mean the macOS default (on)."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then General, then Software Update.",
+          "Click the (i) next to Automatic Updates and turn on 'Install Security Responses and system files'. Turning on the other options too is best.",
+          "Come back and rescan to verify."
+        ],
+        "links": [
+          {
+            "label": "Apple: Keep your Mac up to date",
+            "url": "https://support.apple.com/en-us/108382"
+          }
+        ]
+      },
+      "providers": {},
+      "control": "MAC-01",
+      "probe": "automatic_updates",
+      "good": [
+        "on"
+      ],
+      "severity": "high",
+      "titles": {
+        "on": "Updates install automatically",
+        "off": "Automatic {detail} is off"
+      },
+      "unknown": "Software Update's settings",
+      "fix": {
+        "action": "mac-auto-updates-on",
+        "label": "Turn them on for me",
+        "consent": "Areff will turn on every automatic update option: checking for updates, downloading them, installing macOS updates, security responses and system data files, and App Store app updates. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can change them any time in System Settings, then General, then Software Update.",
+        "undo": "System Settings › General › Software Update › Automatic Updates",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-firewall",
+      "version": "1.0",
+      "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn on the macOS firewall",
+      "action": "Turn on the firewall",
+      "terms": [
+        "firewall",
+        "incoming connections",
+        "network protection"
+      ],
+      "effort_minutes": 2,
+      "why": "The firewall blocks unexpected incoming connections, which matters most on public Wi-Fi in cafés, hotels and airports.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read with socketfilterfw --getglobalstate."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then Network, then Firewall.",
+          "Turn Firewall on.",
+          "Come back and click “I've done this — rescan” to verify."
+        ],
+        "links": [
+          {
+            "label": "Apple: Firewall settings",
+            "url": "https://support.apple.com/guide/mac-help/change-firewall-settings-on-mac-mh11783/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "fix": {
+        "action": "mac-firewall-on",
+        "label": "Turn it on for me",
+        "consent": "Areff will turn on the macOS firewall. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn it off any time in System Settings, then Network, then Firewall.",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "medium",
+            "high"
+          ]
+        },
+        "managed_marker": "/Library/Managed Preferences/com.apple.security.firewall.plist",
+        "managed_note": "Your organization manages this Mac's firewall, so only its administrator can change it.",
+        "undo": "System Settings › Network › Firewall, then turn it off"
+      },
+      "control": "MAC-06",
+      "probe": "firewall",
+      "good": [
+        "on"
+      ],
+      "severity": "medium",
+      "titles": {
+        "on": "The firewall is on",
+        "off": "The firewall is off"
+      },
+      "unknown": "the firewall setting"
+    },
+    {
+      "id": "mac-firewall-stealth",
+      "version": "1.0",
+      "control": "MAC-06",
+      "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn on stealth mode",
+      "action": "Turn on firewall stealth mode",
+      "terms": [
+        "stealth mode",
+        "firewall",
+        "ping"
+      ],
+      "effort_minutes": 2,
+      "why": "Stealth mode stops this Mac from answering probes and pings from other devices on the network, so it's harder to find on public Wi-Fi.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read with socketfilterfw --getstealthmode."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then Network, then Firewall, then Options.",
+          "Turn on Enable stealth mode.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Firewall settings",
+            "url": "https://support.apple.com/guide/mac-help/change-firewall-settings-on-mac-mh11783/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "firewall_stealth",
+      "good": [
+        "on"
+      ],
+      "severity": "low",
+      "titles": {
+        "on": "Stealth mode is on",
+        "off": "Stealth mode is off"
+      },
+      "unknown": "the firewall's stealth mode",
+      "fix": {
+        "action": "mac-firewall-stealth-on",
+        "label": "Turn it on for me",
+        "consent": "Areff will turn on the firewall's stealth mode. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn it off in System Settings, then Network, then Firewall, then Options.",
+        "undo": "System Settings › Network › Firewall › Options, then turn off stealth mode",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-gatekeeper",
+      "version": "1.0",
+      "source": "Foundation procedure catalog MAC-05 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Keep Gatekeeper on",
+      "action": "Turn Gatekeeper back on",
+      "terms": [
+        "Gatekeeper",
+        "app downloads",
+        "unidentified developer",
+        "unsigned apps"
+      ],
+      "effort_minutes": 2,
+      "why": "Gatekeeper checks that apps come from identified developers and haven't been tampered with before they open.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read with spctl --status."
+      },
+      "default": {
+        "steps": [
+          "Open Terminal and run: sudo spctl --master-enable",
+          "Come back and rescan to verify."
+        ],
+        "links": [
+          {
+            "label": "Apple: Gatekeeper",
+            "url": "https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web"
+          }
+        ]
+      },
+      "providers": {},
+      "control": "MAC-05",
+      "probe": "gatekeeper",
+      "good": [
+        "on"
+      ],
+      "severity": "high",
+      "titles": {
+        "on": "Gatekeeper is on",
+        "off": "Gatekeeper is off"
+      },
+      "unknown": "Gatekeeper's status",
+      "fix": {
+        "action": "mac-gatekeeper-on",
+        "label": "Turn it on for me",
+        "consent": "Areff will turn Gatekeeper back on, so apps must come from the App Store or identified developers. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. Apps you already allowed keep working.",
+        "undo": "System Settings › Privacy & Security, under Security",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-system-integrity",
+      "version": "1.0",
+      "source": "Foundation procedure catalog MAC-04 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Keep System Integrity Protection on",
+      "action": "Turn System Integrity Protection back on",
+      "terms": [
+        "SIP",
+        "System Integrity Protection"
+      ],
+      "effort_minutes": 15,
+      "why": "System Integrity Protection stops malware, even with an administrator password, from changing macOS itself.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read with csrutil status."
+      },
+      "default": {
+        "steps": [
+          "Turning it back on needs Recovery mode: shut down, hold the power button until 'Loading startup options' appears, choose Options, then open Terminal from the Utilities menu.",
+          "Run: csrutil enable, then restart.",
+          "Come back and rescan to verify."
+        ],
+        "links": [
+          {
+            "label": "Apple: System Integrity Protection",
+            "url": "https://support.apple.com/en-us/102149"
+          }
+        ]
+      },
+      "providers": {},
+      "control": "MAC-04",
+      "probe": "system_integrity",
+      "good": [
+        "on"
+      ],
+      "severity": "high",
+      "titles": {
+        "on": "System Integrity Protection is on",
+        "off": "System Integrity Protection is off or reduced"
+      },
+      "unknown": "System Integrity Protection's status"
+    },
+    {
+      "id": "mac-screen-lock",
+      "version": "1.0",
+      "control": "MAC-02",
+      "source": "Foundation procedure catalog MAC-02 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Lock the screen right away",
+      "action": "Ask for your password right after sleep",
+      "terms": [
+        "screen lock",
+        "lock screen",
+        "password after sleep",
+        "screen saver"
+      ],
+      "effort_minutes": 2,
+      "why": "If this Mac asks for your password only minutes after it sleeps, anyone nearby can open your mail and accounts in that time.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read with sysadminctl -screenLock status. Changing it needs your own password, so Areff guides you instead."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then Lock Screen.",
+          "Set “Require password after screen saver begins or display is turned off” to Immediately.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Lock Screen settings",
+            "url": "https://support.apple.com/guide/mac-help/change-lock-screen-settings-on-mac-mh11784/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "screen_lock",
+      "good": [
+        "immediate",
+        "short"
+      ],
+      "severity": "medium",
+      "titles": {
+        "immediate": "This Mac asks for your password right after sleep",
+        "short": "This Mac asks for your password within {detail} of sleep",
+        "delayed": "This Mac waits {detail} after sleep before asking for your password",
+        "off": "This Mac doesn't ask for a password after sleep"
+      },
+      "unknown": "the screen lock setting"
+    },
+    {
+      "id": "mac-auto-login",
+      "version": "1.0",
+      "control": "MAC-02",
+      "source": "Foundation procedure catalog MAC-02 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn off automatic login",
+      "action": "Turn off automatic login",
+      "terms": [
+        "automatic login",
+        "auto login",
+        "log in automatically"
+      ],
+      "effort_minutes": 2,
+      "why": "With automatic login, anyone who turns this Mac on gets straight into your account without a password.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from /Library/Preferences/com.apple.loginwindow (autoLoginUser)."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then Users & Groups.",
+          "Set “Automatically log in as” to Off.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Log in automatically",
+            "url": "https://support.apple.com/guide/mac-help/set-your-mac-to-automatically-log-in-mchlp1103/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "auto_login",
+      "good": [
+        "off"
+      ],
+      "severity": "high",
+      "titles": {
+        "off": "Automatic login is off",
+        "on": "Automatic login is on"
+      },
+      "unknown": "the automatic login setting"
+    },
+    {
+      "id": "mac-guest-account",
+      "version": "1.0",
+      "control": "MAC-02",
+      "source": "Foundation procedure catalog MAC-02 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn off the guest account",
+      "action": "Turn off the guest account",
+      "terms": [
+        "guest user",
+        "guest account"
+      ],
+      "effort_minutes": 1,
+      "why": "A guest account lets anyone use this Mac without a password. Turn it on only while a guest needs it.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from /Library/Preferences/com.apple.loginwindow (GuestEnabled)."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then Users & Groups.",
+          "Click the (i) next to Guest User and turn off “Allow guests to log in to this computer”.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Guest users",
+            "url": "https://support.apple.com/guide/mac-help/allow-guest-users-to-use-your-mac-mchlp1572/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "guest_account",
+      "good": [
+        "off"
+      ],
+      "severity": "low",
+      "titles": {
+        "off": "The guest account is off",
+        "on": "The guest account is on"
+      },
+      "unknown": "the guest account setting",
+      "fix": {
+        "action": "mac-guest-off",
+        "label": "Turn it off for me",
+        "consent": "Areff will turn off the guest account. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn it back on in System Settings, then Users & Groups.",
+        "undo": "System Settings › Users & Groups › Guest User",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-remote-login",
+      "version": "1.0",
+      "control": "MAC-06",
+      "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn off Remote Login",
+      "action": "Turn off Remote Login (SSH)",
+      "terms": [
+        "remote login",
+        "ssh",
+        "remote access"
+      ],
+      "effort_minutes": 1,
+      "why": "Remote Login lets people sign in to this Mac over the network. Leave it off unless you use it.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from launchd: com.openssh.sshd loaded means on."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then General, then Sharing.",
+          "Turn off Remote Login.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Sharing settings on Mac",
+            "url": "https://support.apple.com/guide/mac-help/change-sharing-settings-mchl26e04309/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "remote_login",
+      "good": [
+        "off"
+      ],
+      "severity": "medium",
+      "titles": {
+        "off": "Remote Login is off",
+        "on": "Remote Login (SSH) is on"
+      },
+      "unknown": "the Remote Login setting",
+      "fix": {
+        "action": "mac-remote-login-off",
+        "label": "Turn it off for me",
+        "consent": "Areff will turn off Remote Login (SSH). If you connect to this Mac from another computer, leave this one out. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn it back on in System Settings, then General, then Sharing.",
+        "undo": "System Settings › General › Sharing › Remote Login",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-screen-sharing",
+      "version": "1.0",
+      "control": "MAC-06",
+      "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn off Screen Sharing",
+      "action": "Turn off Screen Sharing",
+      "terms": [
+        "screen sharing",
+        "vnc",
+        "remote access"
+      ],
+      "effort_minutes": 1,
+      "why": "Screen Sharing lets people see and control this Mac over the network. Leave it off unless you use it.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from launchd: com.apple.screensharing loaded means on."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then General, then Sharing.",
+          "Turn off Screen Sharing.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Sharing settings on Mac",
+            "url": "https://support.apple.com/guide/mac-help/change-sharing-settings-mchl26e04309/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "screen_sharing",
+      "good": [
+        "off"
+      ],
+      "severity": "medium",
+      "titles": {
+        "off": "Screen Sharing is off",
+        "on": "Screen Sharing is on"
+      },
+      "unknown": "the Screen Sharing setting",
+      "fix": {
+        "action": "mac-screen-sharing-off",
+        "label": "Turn it off for me",
+        "consent": "Areff will turn off Screen Sharing. If someone helps you by sharing this screen, leave this one out. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn it back on in System Settings, then General, then Sharing.",
+        "undo": "System Settings › General › Sharing › Screen Sharing",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-remote-management",
+      "version": "1.0",
+      "control": "MAC-06",
+      "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn off Remote Management",
+      "action": "Turn off Remote Management",
+      "terms": [
+        "remote management",
+        "apple remote desktop",
+        "ard",
+        "remote access"
+      ],
+      "effort_minutes": 1,
+      "why": "Remote Management gives full control of this Mac to administrators on the network. Leave it off unless your organization uses it.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from the Remote Desktop agent's launchd setting and process."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then General, then Sharing.",
+          "Turn off Remote Management.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Sharing settings on Mac",
+            "url": "https://support.apple.com/guide/mac-help/change-sharing-settings-mchl26e04309/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "remote_management",
+      "good": [
+        "off"
+      ],
+      "severity": "medium",
+      "titles": {
+        "off": "Remote Management is off",
+        "on": "Remote Management is on"
+      },
+      "unknown": "the Remote Management setting",
+      "fix": {
+        "action": "mac-remote-management-off",
+        "label": "Turn it off for me",
+        "consent": "Areff will turn off Remote Management. If your organization manages this Mac this way, leave this one out. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn it back on in System Settings, then General, then Sharing.",
+        "undo": "System Settings › General › Sharing › Remote Management",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-file-sharing",
+      "version": "1.0",
+      "control": "MAC-06",
+      "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn off File Sharing",
+      "action": "Turn off File Sharing",
+      "terms": [
+        "file sharing",
+        "smb",
+        "shared folders"
+      ],
+      "effort_minutes": 1,
+      "why": "File Sharing lets other devices on the network open folders on this Mac. Leave it off unless you use it.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from launchd: com.apple.smbd loaded means on."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then General, then Sharing.",
+          "Turn off File Sharing.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: Sharing settings on Mac",
+            "url": "https://support.apple.com/guide/mac-help/change-sharing-settings-mchl26e04309/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "file_sharing",
+      "good": [
+        "off"
+      ],
+      "severity": "medium",
+      "titles": {
+        "off": "File Sharing is off",
+        "on": "File Sharing is on"
+      },
+      "unknown": "the File Sharing setting",
+      "fix": {
+        "action": "mac-file-sharing-off",
+        "label": "Turn it off for me",
+        "consent": "Areff will turn off File Sharing. If other computers at home open folders on this Mac, leave this one out. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn it back on in System Settings, then General, then Sharing.",
+        "undo": "System Settings › General › Sharing › File Sharing",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-airdrop",
+      "version": "1.0",
+      "control": "MAC-06",
+      "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Limit AirDrop to contacts",
+      "action": "Set AirDrop to Contacts Only",
+      "terms": [
+        "airdrop"
+      ],
+      "effort_minutes": 1,
+      "why": "AirDrop open to everyone lets strangers nearby send you files and photos. Contacts Only still works with people you know.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from your com.apple.sharingd settings (DiscoverableMode)."
+      },
+      "default": {
+        "steps": [
+          "Open System Settings, then General, then AirDrop & Handoff.",
+          "Set AirDrop to Contacts Only.",
+          "Come back and click “I've done it — check again”."
+        ],
+        "links": [
+          {
+            "label": "Apple: AirDrop on Mac",
+            "url": "https://support.apple.com/guide/mac-help/use-airdrop-to-send-items-to-nearby-devices-mh35868/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "airdrop",
+      "good": [
+        "contacts",
+        "off"
+      ],
+      "severity": "low",
+      "titles": {
+        "contacts": "AirDrop is set to Contacts Only",
+        "off": "AirDrop is off",
+        "everyone": "AirDrop is open to everyone"
+      },
+      "unknown": "the AirDrop setting",
+      "fix": {
+        "action": "mac-airdrop-contacts",
+        "label": "Set it for me",
+        "consent": "Areff will set AirDrop to Contacts Only. This is your own setting, so macOS doesn't need your password for it. Afterwards Areff reads the setting again to confirm it, and lists the change in History.",
+        "undo": "System Settings › General › AirDrop & Handoff",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-backup",
+      "version": "1.0",
+      "source": "Foundation procedure catalog MAC-08 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Back up this Mac regularly",
+      "action": "Back up this Mac",
+      "terms": [
+        "backup",
+        "back up",
+        "Time Machine",
+        "restore"
+      ],
+      "effort_minutes": 10,
+      "why": "A backup you can restore is what turns ransomware, theft or a failed drive into an inconvenience instead of a loss. Areff can see when Time Machine last backed up, not whether a restore works, so try restoring one file now and then.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Reads Time Machine's last backup date from its settings. 'Verified' means a backup ran recently; it doesn't prove the backup can be restored (Foundation standard MAC-08). Other backup tools aren't detected yet."
+      },
+      "default": {
+        "steps": [
+          "Connect your backup disk, or open System Settings, then General, then Time Machine, and add a backup disk.",
+          "Let a backup finish, then come back and rescan to verify.",
+          "Now and then, restore one file to make sure the backup works: open the folder it was in, choose Browse Time Machine Backups, pick the file and click Restore.",
+          "If you use another backup service, Areff can't see it yet."
+        ],
+        "links": [
+          {
+            "label": "Apple: Back up with Time Machine",
+            "url": "https://support.apple.com/en-us/104984"
+          },
+          {
+            "label": "Apple: Restore items backed up with Time Machine",
+            "url": "https://support.apple.com/guide/mac-help/restore-items-backed-up-with-time-machine-mh11422/mac"
+          }
+        ]
+      },
+      "providers": {
+        "not_set_up": {
+          "label": "Set up Time Machine",
+          "steps": [
+            "Connect an external drive, then open System Settings, then General, then Time Machine, and add it as a backup disk.",
+            "Let the first backup finish, then click “I've done it — check again”.",
+            "Now and then, restore one file to make sure the backup works: open the folder it was in, choose Browse Time Machine Backups, pick the file and click Restore.",
+            "If you use another backup service, Areff can't see it yet."
+          ],
+          "links": [
+            {
+              "label": "Apple: Back up with Time Machine",
+              "url": "https://support.apple.com/en-us/104984"
+            },
+            {
+              "label": "Apple: Restore items backed up with Time Machine",
+              "url": "https://support.apple.com/guide/mac-help/restore-items-backed-up-with-time-machine-mh11422/mac"
+            }
+          ],
+          "answer": "Not yet."
+        },
+        "no_backup_yet": {
+          "label": "Finish the first backup",
+          "steps": [
+            "Keep your backup disk connected until Time Machine finishes its first backup.",
+            "Then click “I've done it — check again”.",
+            "Now and then, restore one file to make sure the backup works: open the folder it was in, choose Browse Time Machine Backups, pick the file and click Restore."
+          ],
+          "links": [
+            {
+              "label": "Apple: Back up with Time Machine",
+              "url": "https://support.apple.com/en-us/104984"
+            },
+            {
+              "label": "Apple: Restore items backed up with Time Machine",
+              "url": "https://support.apple.com/guide/mac-help/restore-items-backed-up-with-time-machine-mh11422/mac"
+            }
+          ],
+          "answer": "Not yet."
+        },
+        "overdue": {
+          "label": "Back up again",
+          "steps": [
+            "Connect your backup disk. Time Machine starts a backup by itself, or choose Back Up Now from the Time Machine menu.",
+            "When it finishes, click “I've done it — check again”.",
+            "To keep it current, leave the disk connected, or ask Areff to remind you every week.",
+            "Now and then, restore one file to make sure the backup works: open the folder it was in, choose Browse Time Machine Backups, pick the file and click Restore."
+          ],
+          "links": [
+            {
+              "label": "Apple: Back up with Time Machine",
+              "url": "https://support.apple.com/en-us/104984"
+            },
+            {
+              "label": "Apple: Restore items backed up with Time Machine",
+              "url": "https://support.apple.com/guide/mac-help/restore-items-backed-up-with-time-machine-mh11422/mac"
+            }
+          ],
+          "answer": "Not recently."
+        }
+      },
+      "control": "MAC-08",
+      "probe": "time_machine"
+    }
+  ]
+}
