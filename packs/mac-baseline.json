@@ -826,7 +826,7 @@
       },
       "default": {
         "steps": [
-          "Open System Settings, then General, then AirDrop & Handoff.",
+          "Open System Settings, then General, then AirDrop & Continuity.",
           "Set AirDrop to Contacts Only.",
           "Come back and click “I've done it — check again”."
         ],
@@ -854,7 +854,7 @@
         "action": "mac-airdrop-contacts",
         "label": "Set it for me",
         "consent": "Areff will set AirDrop to Contacts Only. This is your own setting, so macOS doesn't need your password for it. Afterwards Areff reads the setting again to confirm it, and lists the change in History.",
-        "undo": "System Settings › General › AirDrop & Handoff",
+        "undo": "System Settings › General › AirDrop & Continuity",
         "when": {
           "levels": [
             "verified"
