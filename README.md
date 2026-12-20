@@ -6,7 +6,7 @@ Signed knowledge packs for [Areff](https://github.com/three-laws-labs), Three La
 
 | Pack | What it defines | Version |
 | --- | --- | --- |
-| [`packs/mac-baseline.json`](packs/mac-baseline.json) | The strongest-protection settings for a Mac: firewall and stealth mode, automatic updates, FileVault, Gatekeeper, System Integrity Protection, screen lock, automatic login, the guest account, remote access and sharing, AirDrop and Time Machine | 1 |
+| [`packs/mac-baseline.json`](packs/mac-baseline.json) | The strongest-protection settings for a Mac: firewall and stealth mode, automatic updates, FileVault, Gatekeeper, System Integrity Protection, screen lock, automatic login, the guest account, remote access and sharing, AirDrop and Time Machine | 2 |
 
 Each Mac setting names the Foundation control it implements (MAC-01 to MAC-08), how Areff reads it, which states count as protected, the steps for doing it yourself, and the change Areff can offer to make.
 
