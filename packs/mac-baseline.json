@@ -1,6 +1,6 @@
 {
   "pack": "mac-baseline",
-  "version": 3,
+  "version": 4,
   "issued": "2026-12-21",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
@@ -17,6 +17,7 @@
       "applies_to": "this-mac",
       "title": "Turn on FileVault to encrypt this Mac's disk",
       "action": "Turn on FileVault",
+      "settings_page": "privacy-security",
       "terms": [
         "FileVault",
         "disk encryption",
@@ -35,7 +36,7 @@
       },
       "default": {
         "steps": [
-          "Open System Settings, then Privacy & Security, then FileVault.",
+          "In System Settings, open Privacy & Security and scroll down to FileVault.",
           "Click Turn On and store the recovery key somewhere safe, not only on this Mac.",
           "Come back to Areff: it checks again."
         ],
@@ -67,6 +68,7 @@
       "applies_to": "this-mac",
       "title": "Let this Mac install updates automatically",
       "action": "Turn on automatic updates",
+      "settings_page": "software-update",
       "terms": [
         "software update",
         "security updates",
@@ -135,6 +137,7 @@
       "applies_to": "this-mac",
       "title": "Turn on the macOS firewall",
       "action": "Turn on the firewall",
+      "settings_page": "network",
       "terms": [
         "firewall",
         "incoming connections",
@@ -202,6 +205,7 @@
       "applies_to": "this-mac",
       "title": "Turn on the firewall's stealth mode",
       "action": "Turn on firewall stealth mode",
+      "settings_page": "network",
       "terms": [
         "stealth mode",
         "firewall",
@@ -266,6 +270,7 @@
       "applies_to": "this-mac",
       "title": "Turn Gatekeeper back on",
       "action": "Turn Gatekeeper back on",
+      "settings_page": "privacy-security",
       "terms": [
         "Gatekeeper",
         "app downloads",
@@ -381,6 +386,7 @@
       "applies_to": "this-mac",
       "title": "Lock this Mac as soon as it sleeps",
       "action": "Have this Mac lock as soon as it sleeps or its screen turns off",
+      "settings_page": "lock-screen",
       "terms": [
         "screen lock",
         "lock screen",
@@ -399,7 +405,7 @@
       },
       "default": {
         "steps": [
-          "Open System Settings, then Lock Screen.",
+          "In System Settings, open Lock Screen.",
           "Set “Require password after screen saver begins or display is turned off” to Immediately.",
           "Come back to Areff: it checks again."
         ],
@@ -434,6 +440,7 @@
       "applies_to": "this-mac",
       "title": "Turn off automatic login",
       "action": "Turn off automatic login",
+      "settings_page": "users-groups",
       "terms": [
         "automatic login",
         "auto login",
@@ -483,6 +490,7 @@
       "applies_to": "this-mac",
       "title": "Turn off the guest account",
       "action": "Turn off the guest account",
+      "settings_page": "users-groups",
       "terms": [
         "guest user",
         "guest account"
@@ -547,6 +555,7 @@
       "applies_to": "this-mac",
       "title": "Turn off Remote Login",
       "action": "Turn off Remote Login (SSH)",
+      "settings_page": "sharing",
       "terms": [
         "remote login",
         "ssh",
@@ -613,6 +622,7 @@
       "applies_to": "this-mac",
       "title": "Turn off Screen Sharing",
       "action": "Turn off Screen Sharing",
+      "settings_page": "sharing",
       "terms": [
         "screen sharing",
         "vnc",
@@ -679,6 +689,7 @@
       "applies_to": "this-mac",
       "title": "Turn off Remote Management",
       "action": "Turn off Remote Management",
+      "settings_page": "sharing",
       "terms": [
         "remote management",
         "apple remote desktop",
@@ -746,6 +757,7 @@
       "applies_to": "this-mac",
       "title": "Turn off File Sharing",
       "action": "Turn off File Sharing",
+      "settings_page": "sharing",
       "terms": [
         "file sharing",
         "smb",
@@ -812,6 +824,7 @@
       "applies_to": "this-mac",
       "title": "Limit AirDrop to your contacts",
       "action": "Set AirDrop to Contacts Only",
+      "settings_page": "airdrop",
       "terms": [
         "airdrop"
       ],
@@ -876,6 +889,7 @@
       "applies_to": "this-mac",
       "title": "Back up this Mac regularly",
       "action": "Back up this Mac",
+      "settings_page": "time-machine",
       "terms": [
         "backup",
         "back up",
