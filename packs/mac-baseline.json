@@ -1,7 +1,7 @@
 {
   "pack": "mac-baseline",
-  "version": 2,
-  "issued": "2026-12-20",
+  "version": 3,
+  "issued": "2026-12-21",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
   "source": {
@@ -15,7 +15,7 @@
       "source": "Foundation procedure catalog MAC-03 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
       "domain": "devices",
       "applies_to": "this-mac",
-      "title": "Turn on FileVault disk encryption on this Mac",
+      "title": "Turn on FileVault to encrypt this Mac's disk",
       "action": "Turn on FileVault",
       "terms": [
         "FileVault",
@@ -37,7 +37,7 @@
         "steps": [
           "Open System Settings, then Privacy & Security, then FileVault.",
           "Click Turn On and store the recovery key somewhere safe, not only on this Mac.",
-          "Come back and rescan to verify."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -65,7 +65,7 @@
       "source": "Foundation procedure catalog MAC-01 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
       "domain": "devices",
       "applies_to": "this-mac",
-      "title": "Install security updates automatically",
+      "title": "Let this Mac install updates automatically",
       "action": "Turn on automatic updates",
       "terms": [
         "software update",
@@ -74,7 +74,7 @@
         "macOS update"
       ],
       "effort_minutes": 2,
-      "why": "Most attacks on Macs use flaws that Apple has already fixed. Automatic security responses and system files close them without waiting for you.",
+      "why": "Most attacks on Macs use flaws Apple has already fixed. With automatic updates on, this Mac installs those fixes without waiting for you.",
       "check": {
         "method": "local-system",
         "evidence_levels": [
@@ -86,8 +86,8 @@
       "default": {
         "steps": [
           "Open System Settings, then General, then Software Update.",
-          "Click the (i) next to Automatic Updates and turn on 'Install Security Responses and system files'. Turning on the other options too is best.",
-          "Come back and rescan to verify."
+          "Click the (i) next to Automatic Updates and turn on “Install Security Responses and system files”. Turning on the other options too is best.",
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -105,7 +105,7 @@
       "severity": "high",
       "titles": {
         "on": "Updates install automatically",
-        "off": "Automatic {detail} is off"
+        "off": "Automatic updates are partly off: {detail} is off"
       },
       "unknown": "Software Update's settings",
       "fix": {
@@ -153,8 +153,8 @@
       "default": {
         "steps": [
           "Open System Settings, then Network, then Firewall.",
-          "Turn Firewall on.",
-          "Come back and click “I've done this — rescan” to verify."
+          "Turn on Firewall.",
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -200,7 +200,7 @@
       "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
       "domain": "devices",
       "applies_to": "this-mac",
-      "title": "Turn on stealth mode",
+      "title": "Turn on the firewall's stealth mode",
       "action": "Turn on firewall stealth mode",
       "terms": [
         "stealth mode",
@@ -220,8 +220,8 @@
       "default": {
         "steps": [
           "Open System Settings, then Network, then Firewall, then Options.",
-          "Turn on Enable stealth mode.",
-          "Come back and click “I've done it — check again”."
+          "Turn on “Enable stealth mode”.",
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -264,7 +264,7 @@
       "source": "Foundation procedure catalog MAC-05 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
       "domain": "devices",
       "applies_to": "this-mac",
-      "title": "Keep Gatekeeper on",
+      "title": "Turn Gatekeeper back on",
       "action": "Turn Gatekeeper back on",
       "terms": [
         "Gatekeeper",
@@ -273,7 +273,7 @@
         "unsigned apps"
       ],
       "effort_minutes": 2,
-      "why": "Gatekeeper checks that apps come from identified developers and haven't been tampered with before they open.",
+      "why": "Gatekeeper is the macOS safeguard that checks an app comes from the App Store or an identified developer, and hasn't been tampered with, before it opens.",
       "check": {
         "method": "local-system",
         "evidence_levels": [
@@ -284,8 +284,9 @@
       },
       "default": {
         "steps": [
-          "Open Terminal and run: sudo spctl --master-enable",
-          "Come back and rescan to verify."
+          "Open System Settings, then Privacy & Security.",
+          "Under Security, set “Allow applications from” to “App Store & Known Developers”.",
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -303,7 +304,7 @@
       "severity": "high",
       "titles": {
         "on": "Gatekeeper is on",
-        "off": "Gatekeeper is off"
+        "off": "Gatekeeper is off, so apps from anywhere can open"
       },
       "unknown": "Gatekeeper's status",
       "fix": {
@@ -329,14 +330,14 @@
       "source": "Foundation procedure catalog MAC-04 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
       "domain": "devices",
       "applies_to": "this-mac",
-      "title": "Keep System Integrity Protection on",
+      "title": "Turn System Integrity Protection back on",
       "action": "Turn System Integrity Protection back on",
       "terms": [
         "SIP",
         "System Integrity Protection"
       ],
       "effort_minutes": 15,
-      "why": "System Integrity Protection stops malware, even with an administrator password, from changing macOS itself.",
+      "why": "System Integrity Protection is the macOS safeguard that stops any app, even one given your administrator password, from changing macOS itself.",
       "check": {
         "method": "local-system",
         "evidence_levels": [
@@ -347,9 +348,9 @@
       },
       "default": {
         "steps": [
-          "Turning it back on needs Recovery mode: shut down, hold the power button until 'Loading startup options' appears, choose Options, then open Terminal from the Utilities menu.",
-          "Run: csrutil enable, then restart.",
-          "Come back and rescan to verify."
+          "This needs the Mac's recovery mode. Shut down this Mac, then press and hold the power button until “Loading startup options” appears. Choose Options, then Continue.",
+          "Choose Utilities, then Terminal. Type csrutil enable, press Return, then restart.",
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -367,7 +368,7 @@
       "severity": "high",
       "titles": {
         "on": "System Integrity Protection is on",
-        "off": "System Integrity Protection is off or reduced"
+        "off": "System Integrity Protection is off or partly off"
       },
       "unknown": "System Integrity Protection's status"
     },
@@ -378,8 +379,8 @@
       "source": "Foundation procedure catalog MAC-02 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
       "domain": "devices",
       "applies_to": "this-mac",
-      "title": "Lock the screen right away",
-      "action": "Ask for your password right after sleep",
+      "title": "Lock this Mac as soon as it sleeps",
+      "action": "Have this Mac lock as soon as it sleeps or its screen turns off",
       "terms": [
         "screen lock",
         "lock screen",
@@ -387,7 +388,7 @@
         "screen saver"
       ],
       "effort_minutes": 2,
-      "why": "If this Mac asks for your password only minutes after it sleeps, anyone nearby can open your mail and accounts in that time.",
+      "why": "If this Mac stays unlocked for a few minutes after it sleeps or its screen turns off, anyone who opens it in that time can get into your mail and accounts.",
       "check": {
         "method": "local-system",
         "evidence_levels": [
@@ -400,7 +401,7 @@
         "steps": [
           "Open System Settings, then Lock Screen.",
           "Set “Require password after screen saver begins or display is turned off” to Immediately.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -417,12 +418,12 @@
       ],
       "severity": "medium",
       "titles": {
-        "immediate": "This Mac asks for your password right after sleep",
-        "short": "This Mac asks for your password within {detail} of sleep",
-        "delayed": "This Mac waits {detail} after sleep before asking for your password",
-        "off": "This Mac doesn't ask for a password after sleep"
+        "immediate": "This Mac locks as soon as it sleeps",
+        "short": "This Mac locks within {detail} of going to sleep",
+        "delayed": "This Mac stays unlocked for {detail} after it goes to sleep",
+        "off": "This Mac doesn't lock when it goes to sleep"
       },
-      "unknown": "the screen lock setting"
+      "unknown": "when this Mac locks after it sleeps"
     },
     {
       "id": "mac-auto-login",
@@ -452,7 +453,7 @@
         "steps": [
           "Open System Settings, then Users & Groups.",
           "Set “Automatically log in as” to Off.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -500,7 +501,7 @@
         "steps": [
           "Open System Settings, then Users & Groups.",
           "Click the (i) next to Guest User and turn off “Allow guests to log in to this computer”.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -565,7 +566,7 @@
         "steps": [
           "Open System Settings, then General, then Sharing.",
           "Turn off Remote Login.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -631,7 +632,7 @@
         "steps": [
           "Open System Settings, then General, then Sharing.",
           "Turn off Screen Sharing.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -698,7 +699,7 @@
         "steps": [
           "Open System Settings, then General, then Sharing.",
           "Turn off Remote Management.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -764,7 +765,7 @@
         "steps": [
           "Open System Settings, then General, then Sharing.",
           "Turn off File Sharing.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -809,13 +810,13 @@
       "source": "Foundation procedure catalog MAC-06 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
       "domain": "devices",
       "applies_to": "this-mac",
-      "title": "Limit AirDrop to contacts",
+      "title": "Limit AirDrop to your contacts",
       "action": "Set AirDrop to Contacts Only",
       "terms": [
         "airdrop"
       ],
       "effort_minutes": 1,
-      "why": "AirDrop open to everyone lets strangers nearby send you files and photos. Contacts Only still works with people you know.",
+      "why": "With AirDrop open to everyone, strangers nearby can send you files and photos. Contacts Only still works with people you know.",
       "check": {
         "method": "local-system",
         "evidence_levels": [
@@ -828,7 +829,7 @@
         "steps": [
           "Open System Settings, then General, then AirDrop & Continuity.",
           "Set AirDrop to Contacts Only.",
-          "Come back and click “I've done it — check again”."
+          "Come back to Areff: it checks again."
         ],
         "links": [
           {
@@ -894,7 +895,7 @@
       "default": {
         "steps": [
           "Connect your backup disk, or open System Settings, then General, then Time Machine, and add a backup disk.",
-          "Let a backup finish, then come back and rescan to verify.",
+          "Let a backup finish, then come back to Areff: it checks again.",
           "Now and then, restore one file to make sure the backup works: open the folder it was in, choose Browse Time Machine Backups, pick the file and click Restore.",
           "If you use another backup service, Areff can't see it yet."
         ],
