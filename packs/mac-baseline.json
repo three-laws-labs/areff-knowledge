@@ -1,6 +1,6 @@
 {
   "pack": "mac-baseline",
-  "version": 4,
+  "version": 5,
   "issued": "2026-12-21",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
@@ -880,6 +880,206 @@
           ]
         }
       }
+    },
+    {
+      "id": "mac-find-my",
+      "version": "1.0",
+      "control": "MAC-08",
+      "source": "Foundation procedure catalog MAC-08 (three-laws-labs/strategy research/frameworks/foundation-procedure-catalog/procedures/79-operating-systems.md at 9effc3700a07)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn on Find My Mac",
+      "action": "Turn on Find My Mac",
+      "settings_page": "apple-account",
+      "terms": [
+        "find my",
+        "find my mac",
+        "lost mac",
+        "stolen mac",
+        "locate"
+      ],
+      "effort_minutes": 2,
+      "why": "If this Mac is lost or stolen, Find My lets you see where it is, play a sound, lock it or erase it from your iPhone or iCloud.com.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from /Library/Preferences/com.apple.FindMyMac (FMMEnabled). Turning it on needs your Apple Account, so Areff guides you."
+      },
+      "default": {
+        "steps": [
+          "In System Settings, click your name at the top, then iCloud.",
+          "Turn on Find My Mac, and allow it to use this Mac's location if asked.",
+          "Come back to Areff: it checks again."
+        ],
+        "links": []
+      },
+      "providers": {},
+      "probe": "find_my_mac",
+      "good": [
+        "on"
+      ],
+      "severity": "medium",
+      "titles": {
+        "on": "Find My Mac is on",
+        "off": "Find My Mac is off"
+      },
+      "unknown": "whether Find My Mac is on"
+    },
+    {
+      "id": "mac-notification-previews",
+      "version": "1.0",
+      "control": "MAC-02",
+      "source": "Proposed extension to Foundation MAC-02 (lock screen), pending catalog review",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Hide notification previews while this Mac is locked",
+      "action": "Show notification previews only when this Mac is unlocked",
+      "settings_page": "notifications",
+      "terms": [
+        "notification previews",
+        "lock screen notifications",
+        "codes on lock screen"
+      ],
+      "effort_minutes": 1,
+      "why": "With previews always on, sign-in codes and messages show on the screen while this Mac is locked, for anyone nearby to read.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from Notification Center's preferences (content_visibility: 1 never, 2 when unlocked, 3 always): group.com.apple.usernoted on macOS 26, com.apple.ncprefs before. Apps set separately keep their own setting."
+      },
+      "default": {
+        "steps": [
+          "In System Settings, open Notifications.",
+          "Set “Show previews” to When Unlocked.",
+          "Come back to Areff: it checks again."
+        ],
+        "links": []
+      },
+      "providers": {},
+      "probe": "notification_previews",
+      "good": [
+        "unlocked",
+        "never"
+      ],
+      "severity": "medium",
+      "titles": {
+        "unlocked": "Notification previews show only when this Mac is unlocked",
+        "never": "Notification previews never show",
+        "always": "Notification previews show even while this Mac is locked"
+      },
+      "unknown": "the notification preview setting"
+    },
+    {
+      "id": "mac-password-hints",
+      "version": "1.0",
+      "control": "MAC-02",
+      "source": "Proposed extension to Foundation MAC-02 (lock screen), pending catalog review; CIS Apple macOS Benchmark recommends hints off",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Turn off password hints",
+      "action": "Turn off password hints",
+      "settings_page": "lock-screen",
+      "terms": [
+        "password hint",
+        "password hints",
+        "login hint"
+      ],
+      "effort_minutes": 1,
+      "why": "After a few wrong tries, the login screen shows your password hint to whoever is trying, and hints often give the password away.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from /Library/Preferences/com.apple.loginwindow (RetriesUntilHint; 0 or unset is off)."
+      },
+      "default": {
+        "steps": [
+          "In System Settings, open Lock Screen.",
+          "Turn off “Show password hints”.",
+          "Come back to Areff: it checks again."
+        ],
+        "links": []
+      },
+      "providers": {},
+      "probe": "password_hints",
+      "good": [
+        "off"
+      ],
+      "severity": "low",
+      "titles": {
+        "off": "Password hints are off",
+        "on": "Password hints show after {detail} wrong tries"
+      },
+      "unknown": "the password hint setting",
+      "fix": {
+        "action": "mac-password-hints-off",
+        "label": "Turn them off for me",
+        "consent": "Areff will turn off password hints on the login screen. Your password and hint don't change. macOS asks once for Touch ID or your password; Areff never sees it. Afterwards Areff reads the setting again to confirm it, and lists the change in History. You can turn hints back on in System Settings, then Lock Screen.",
+        "undo": "System Settings › Lock Screen › Show password hints",
+        "when": {
+          "levels": [
+            "verified"
+          ],
+          "severities": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mac-lock-message",
+      "version": "1.0",
+      "control": "MAC-02",
+      "source": "Proposed extension to Foundation MAC-02 (lock screen), pending catalog review",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Add a lost-Mac message to the lock screen",
+      "action": "Add an “If found, please contact…” message to the lock screen",
+      "settings_page": "lock-screen",
+      "terms": [
+        "lock screen message",
+        "lost mac message",
+        "if found"
+      ],
+      "effort_minutes": 2,
+      "why": "If this Mac is lost, a short message on the lock screen, like “If found, please call…”, helps an honest finder return it. Use a number or email that doesn't unlock anything.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from /Library/Preferences/com.apple.loginwindow (LoginwindowText): only whether one is set, never its text."
+      },
+      "default": {
+        "steps": [
+          "In System Settings, open Lock Screen.",
+          "Turn on “Show message when locked”, click Set, and type something like “If found, please call” and a number.",
+          "Come back to Areff: it checks again."
+        ],
+        "links": []
+      },
+      "providers": {},
+      "probe": "lock_message",
+      "good": [
+        "set"
+      ],
+      "severity": "low",
+      "titles": {
+        "set": "The lock screen shows a message for whoever finds this Mac",
+        "none": "The lock screen has no message for whoever finds this Mac"
+      },
+      "unknown": "whether the lock screen shows a message"
     },
     {
       "id": "mac-backup",
