@@ -1,7 +1,7 @@
 {
   "pack": "mac-baseline",
-  "version": 5,
-  "issued": "2026-12-21",
+  "version": 6,
+  "issued": "2026-12-22",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
   "source": {
@@ -1187,6 +1187,238 @@
       },
       "control": "MAC-08",
       "probe": "time_machine"
+    },
+    {
+      "id": "mac-app-permissions",
+      "version": "1.0",
+      "control": "MAC-07",
+      "source": "Foundation MAC-07 (sensitive app permissions)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Check which apps can see your screen or control your Mac",
+      "action": "Review which apps can see your screen or control your Mac",
+      "settings_page": "privacy-security",
+      "review": "app-permissions",
+      "terms": [
+        "screen recording",
+        "accessibility",
+        "full disk access",
+        "app permissions",
+        "which apps can see my screen",
+        "spyware",
+        "stalkerware",
+        "keylogger"
+      ],
+      "effort_minutes": 5,
+      "why": "An app that can record your screen, control your Mac or read every file can see all your accounts at once. Most are tools you chose, like a password manager or video calls. An app you don't recognize, or one that's been removed, shouldn't keep that access.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from macOS's permission database (/Library/Application Support/com.apple.TCC/TCC.db): which app holds Screen Recording, Accessibility, Full Disk Access or Input Monitoring, and since when. Never what an app saw. Each app's code signature says who made it. Areff never removes a permission itself."
+      },
+      "default": {
+        "steps": [
+          "Areff lists each app with who made it and what it's usually for.",
+          "For any app you don't recognize or no longer use, open that permission in System Settings › Privacy & Security and turn it off (or select it and click −).",
+          "Come back to Areff: it checks again."
+        ],
+        "links": [
+          {
+            "label": "Apple: Full Disk Access and other app permissions",
+            "url": "https://support.apple.com/en-us/149699"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "app_permissions",
+      "good": [
+        "clear",
+        "none"
+      ],
+      "severity": "medium",
+      "titles": {
+        "flagged": "{detail} with sensitive permissions need a look",
+        "clear": "{detail} can see your screen, control your Mac or read all your files; none look unusual",
+        "none": "No other apps can see your screen, control your Mac or read all your files"
+      },
+      "unknown": "which apps can see your screen or control your Mac",
+      "known_apps": {
+        "com.1password.1password": {
+          "name": "1Password",
+          "purpose": "Password manager: fills in passwords in other apps",
+          "kind": "password-manager"
+        },
+        "com.bitwarden.desktop": {
+          "name": "Bitwarden",
+          "purpose": "Password manager: fills in passwords in other apps",
+          "kind": "password-manager"
+        },
+        "us.zoom.xos": {
+          "name": "Zoom",
+          "purpose": "Video calls: shares your screen when you choose to",
+          "kind": "meetings"
+        },
+        "com.microsoft.teams2": {
+          "name": "Microsoft Teams",
+          "purpose": "Video calls: shares your screen when you choose to",
+          "kind": "meetings"
+        },
+        "com.tinyspeck.slackmacgap": {
+          "name": "Slack",
+          "purpose": "Messaging and calls: shares your screen when you choose to",
+          "kind": "meetings"
+        },
+        "com.hnc.Discord": {
+          "name": "Discord",
+          "purpose": "Chat and calls: shares your screen when you choose to",
+          "kind": "meetings"
+        },
+        "com.google.Chrome": {
+          "name": "Google Chrome",
+          "purpose": "Web browser: shares your screen in web meetings such as Google Meet",
+          "kind": "browser"
+        },
+        "com.microsoft.edgemac": {
+          "name": "Microsoft Edge",
+          "purpose": "Web browser: shares your screen in web meetings",
+          "kind": "browser"
+        },
+        "org.mozilla.firefox": {
+          "name": "Firefox",
+          "purpose": "Web browser: shares your screen in web meetings",
+          "kind": "browser"
+        },
+        "com.knollsoft.Rectangle": {
+          "name": "Rectangle",
+          "purpose": "Window manager: moves and resizes other apps' windows",
+          "kind": "utility"
+        },
+        "com.raycast.macos": {
+          "name": "Raycast",
+          "purpose": "Launcher: opens apps and controls windows",
+          "kind": "utility"
+        },
+        "com.runningwithcrayons.Alfred": {
+          "name": "Alfred",
+          "purpose": "Launcher: opens apps and runs shortcuts",
+          "kind": "utility"
+        },
+        "com.hegenberg.BetterTouchTool": {
+          "name": "BetterTouchTool",
+          "purpose": "Shortcuts and gestures for other apps",
+          "kind": "utility"
+        },
+        "com.surteesstudios.Bartender": {
+          "name": "Bartender",
+          "purpose": "Menu bar organizer: needs to see the menu bar",
+          "kind": "utility"
+        },
+        "com.backblaze.bzbmenu": {
+          "name": "Backblaze",
+          "purpose": "Online backup: needs to read every file to back it up",
+          "kind": "backup"
+        },
+        "com.bombich.ccc": {
+          "name": "Carbon Copy Cloner",
+          "purpose": "Backup: needs to read every file to copy it",
+          "kind": "backup"
+        },
+        "com.apple.Terminal": {
+          "name": "Terminal",
+          "purpose": "Command line: anything you run in it can use this permission",
+          "kind": "developer"
+        },
+        "com.googlecode.iterm2": {
+          "name": "iTerm2",
+          "purpose": "Command line: anything you run in it can use this permission",
+          "kind": "developer"
+        },
+        "com.microsoft.VSCode": {
+          "name": "Visual Studio Code",
+          "purpose": "Code editor: tools run from it can use this permission",
+          "kind": "developer"
+        },
+        "com.obsproject.obs-studio": {
+          "name": "OBS Studio",
+          "purpose": "Records or streams your screen",
+          "kind": "recording"
+        },
+        "com.loom.desktop": {
+          "name": "Loom",
+          "purpose": "Records your screen for video messages",
+          "kind": "recording"
+        },
+        "com.anthropic.claudefordesktop": {
+          "name": "Claude",
+          "purpose": "AI assistant: can see or act on your screen when you let it",
+          "kind": "ai-assistant"
+        },
+        "com.openai.chat": {
+          "name": "ChatGPT",
+          "purpose": "AI assistant: can see your screen or other apps when you let it",
+          "kind": "ai-assistant"
+        },
+        "com.teamviewer.TeamViewer": {
+          "name": "TeamViewer",
+          "purpose": "Remote support: someone elsewhere can see and control this Mac",
+          "kind": "remote-control"
+        },
+        "com.philandro.anydesk": {
+          "name": "AnyDesk",
+          "purpose": "Remote support: someone elsewhere can see and control this Mac",
+          "kind": "remote-control"
+        }
+      }
+    },
+    {
+      "id": "mac-device-management",
+      "version": "1.0",
+      "control": "MAC-07",
+      "source": "Foundation MAC-07 (device management)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Know who manages this Mac",
+      "action": "Check who manages this Mac",
+      "settings_page": "device-management",
+      "terms": [
+        "device management",
+        "mdm",
+        "managed",
+        "profiles",
+        "work mac"
+      ],
+      "effort_minutes": 3,
+      "why": "A management profile lets an organization install apps and change settings on this Mac. That's normal on a work Mac. On your own Mac, you should know who set it up: don't remove it without asking them, because removing it can break access or delete managed data.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read with `profiles status -type enrollment`: only whether this Mac is enrolled, not by whom."
+      },
+      "default": {
+        "steps": [
+          "In System Settings, open General › Device Management and see who issued the profile.",
+          "If it's your work or school, that's expected. If you don't know who set it up, ask before removing it: removing it can delete managed data.",
+          "Come back to Areff: it checks again."
+        ],
+        "links": []
+      },
+      "providers": {},
+      "probe": "device_management",
+      "good": [
+        "none"
+      ],
+      "severity": "low",
+      "titles": {
+        "enrolled": "This Mac is managed by an organization",
+        "none": "No organization manages this Mac"
+      },
+      "unknown": "whether an organization manages this Mac"
     }
   ]
 }
