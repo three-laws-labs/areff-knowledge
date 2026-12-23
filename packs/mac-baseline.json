@@ -1,6 +1,6 @@
 {
   "pack": "mac-baseline",
-  "version": 9,
+  "version": 10,
   "issued": "2026-12-23",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
@@ -1207,7 +1207,12 @@
         "which apps can see my screen",
         "spyware",
         "stalkerware",
-        "keylogger"
+        "keylogger",
+        "camera",
+        "microphone",
+        "webcam",
+        "is my camera on",
+        "listening to me"
       ],
       "effort_minutes": 5,
       "why": "An app that can record your screen, control your Mac or read every file can see all your accounts at once. Most are tools you chose, like a password manager or video calls. An app you don't recognize, or no longer use, shouldn't keep that access.",
