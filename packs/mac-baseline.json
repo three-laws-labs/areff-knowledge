@@ -1,7 +1,7 @@
 {
   "pack": "mac-baseline",
-  "version": 7,
-  "issued": "2026-12-22",
+  "version": 8,
+  "issued": "2026-12-23",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
   "source": {
@@ -401,7 +401,7 @@
           "verified",
           "unknown"
         ],
-        "notes": "Read with sysadminctl -screenLock status. Changing it needs your own password, so Areff guides you instead."
+        "notes": "Read with sysadminctl -screenLock status; how long until the screen turns off is read with pmset and the screen saver setting. Changing it needs your own password, so Areff guides you instead."
       },
       "default": {
         "steps": [
@@ -424,7 +424,7 @@
       ],
       "severity": "medium",
       "titles": {
-        "immediate": "This Mac locks as soon as it sleeps",
+        "immediate": "This Mac locks as soon as its screen turns off{detail}",
         "short": "This Mac locks within {detail} of going to sleep",
         "delayed": "This Mac stays unlocked for {detail} after it goes to sleep",
         "off": "This Mac doesn't lock when it goes to sleep"
