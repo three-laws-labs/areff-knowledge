@@ -1,6 +1,6 @@
 {
   "pack": "mac-baseline",
-  "version": 8,
+  "version": 9,
   "issued": "2026-12-23",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
@@ -1419,6 +1419,541 @@
         "none": "No organization manages this Mac"
       },
       "unknown": "whether an organization manages this Mac"
+    }
+  ],
+  "settings_map": [
+    {
+      "label": "Night Shift",
+      "where": "Displays › Night Shift",
+      "page": "displays",
+      "terms": [
+        "night shift",
+        "blue light",
+        "warmer screen",
+        "warmer colors",
+        "warm colors"
+      ]
+    },
+    {
+      "label": "Display resolution and arrangement",
+      "where": "Displays",
+      "page": "displays",
+      "terms": [
+        "resolution",
+        "larger text",
+        "bigger text",
+        "text size",
+        "external monitor",
+        "second monitor",
+        "external display",
+        "arrange displays",
+        "mirror my screen",
+        "mirror display"
+      ]
+    },
+    {
+      "label": "Brightness",
+      "where": "Displays",
+      "page": "displays",
+      "terms": [
+        "brightness",
+        "dim the screen",
+        "automatically adjust brightness",
+        "true tone"
+      ]
+    },
+    {
+      "label": "Dark Mode and colors",
+      "where": "Appearance",
+      "page": "appearance",
+      "terms": [
+        "dark mode",
+        "light mode",
+        "accent color",
+        "highlight color",
+        "scroll bars",
+        "sidebar icon size"
+      ]
+    },
+    {
+      "label": "Wallpaper",
+      "where": "Wallpaper",
+      "page": "wallpaper",
+      "terms": [
+        "wallpaper",
+        "background picture",
+        "desktop picture",
+        "desktop background"
+      ]
+    },
+    {
+      "label": "The Dock",
+      "where": "Desktop & Dock",
+      "page": "desktop-dock",
+      "terms": [
+        "dock",
+        "hide the dock",
+        "dock size",
+        "magnification",
+        "minimize windows"
+      ]
+    },
+    {
+      "label": "Hot Corners",
+      "where": "Desktop & Dock › Hot Corners (at the bottom)",
+      "page": "desktop-dock",
+      "terms": [
+        "hot corner"
+      ]
+    },
+    {
+      "label": "Stage Manager and widgets",
+      "where": "Desktop & Dock",
+      "page": "desktop-dock",
+      "terms": [
+        "stage manager",
+        "tile windows",
+        "window tiling",
+        "desktop widgets",
+        "widgets on desktop"
+      ]
+    },
+    {
+      "label": "Default web browser",
+      "where": "Desktop & Dock › Default web browser",
+      "page": "desktop-dock",
+      "terms": [
+        "default browser",
+        "default web browser"
+      ]
+    },
+    {
+      "label": "Mission Control",
+      "where": "Desktop & Dock › Mission Control",
+      "page": "desktop-dock",
+      "terms": [
+        "mission control"
+      ]
+    },
+    {
+      "label": "Battery and Low Power Mode",
+      "where": "Battery",
+      "page": "battery",
+      "terms": [
+        "low power mode",
+        "battery life",
+        "battery health",
+        "optimized charging",
+        "charge limit",
+        "battery settings"
+      ]
+    },
+    {
+      "label": "Menu bar and Control Center",
+      "where": "Control Center",
+      "page": "control-center",
+      "terms": [
+        "menu bar",
+        "control center",
+        "battery percentage",
+        "show battery"
+      ]
+    },
+    {
+      "label": "Sound",
+      "where": "Sound",
+      "page": "sound",
+      "terms": [
+        "sound output",
+        "speakers",
+        "volume",
+        "alert sound",
+        "startup sound",
+        "sound effects",
+        "input level",
+        "input volume"
+      ]
+    },
+    {
+      "label": "Bluetooth",
+      "where": "Bluetooth",
+      "page": "bluetooth",
+      "terms": [
+        "bluetooth",
+        "airpods",
+        "pair headphones",
+        "connect headphones",
+        "wireless headphones"
+      ]
+    },
+    {
+      "label": "Wi-Fi",
+      "where": "Wi-Fi",
+      "page": "wifi",
+      "terms": [
+        "wi-fi",
+        "wifi",
+        "wireless network",
+        "known networks",
+        "forget network",
+        "forget a network"
+      ]
+    },
+    {
+      "label": "VPN",
+      "where": "VPN",
+      "page": "vpn",
+      "terms": [
+        "vpn"
+      ]
+    },
+    {
+      "label": "Keyboard shortcuts",
+      "where": "Keyboard › Keyboard Shortcuts",
+      "page": "keyboard",
+      "terms": [
+        "keyboard shortcut",
+        "shortcut"
+      ]
+    },
+    {
+      "label": "Keyboard",
+      "where": "Keyboard",
+      "page": "keyboard",
+      "terms": [
+        "key repeat",
+        "keyboard brightness",
+        "keyboard backlight",
+        "function keys",
+        "fn key",
+        "globe key"
+      ]
+    },
+    {
+      "label": "Dictation",
+      "where": "Keyboard › Dictation",
+      "page": "keyboard",
+      "terms": [
+        "dictation",
+        "dictate",
+        "voice typing"
+      ]
+    },
+    {
+      "label": "Typing and autocorrect",
+      "where": "Keyboard › Text Input",
+      "page": "keyboard",
+      "terms": [
+        "input source",
+        "keyboard layout",
+        "autocorrect",
+        "auto-correct",
+        "spelling",
+        "capitalize automatically",
+        "smart quotes",
+        "text replacement"
+      ]
+    },
+    {
+      "label": "Trackpad",
+      "where": "Trackpad",
+      "page": "trackpad",
+      "terms": [
+        "trackpad",
+        "tap to click",
+        "tracking speed",
+        "scroll direction",
+        "natural scrolling",
+        "gestures",
+        "force click"
+      ]
+    },
+    {
+      "label": "Mouse",
+      "where": "Mouse",
+      "page": "mouse",
+      "terms": [
+        "mouse",
+        "mouse speed",
+        "right click",
+        "right-click",
+        "secondary click"
+      ]
+    },
+    {
+      "label": "Language and region",
+      "where": "General › Language & Region",
+      "page": "language-region",
+      "terms": [
+        "language",
+        "region",
+        "date format",
+        "temperature",
+        "celsius",
+        "fahrenheit",
+        "first day of the week",
+        "number format"
+      ]
+    },
+    {
+      "label": "Date, time and time zone",
+      "where": "General › Date & Time",
+      "page": "date-time",
+      "terms": [
+        "time zone",
+        "timezone",
+        "set the time",
+        "24-hour",
+        "24 hour clock",
+        "date and time",
+        "clock"
+      ]
+    },
+    {
+      "label": "Notifications",
+      "where": "Notifications",
+      "page": "notifications",
+      "terms": [
+        "notifications",
+        "notification sound",
+        "banners",
+        "badges"
+      ]
+    },
+    {
+      "label": "Focus and Do Not Disturb",
+      "where": "Focus",
+      "page": "focus",
+      "terms": [
+        "focus",
+        "do not disturb",
+        "dnd",
+        "silence notifications"
+      ]
+    },
+    {
+      "label": "Screen Time",
+      "where": "Screen Time",
+      "page": "screen-time",
+      "terms": [
+        "screen time",
+        "app limits",
+        "downtime",
+        "content restrictions",
+        "parental controls"
+      ]
+    },
+    {
+      "label": "Apple Intelligence and Siri",
+      "where": "Apple Intelligence & Siri",
+      "page": "siri",
+      "terms": [
+        "siri",
+        "hey siri",
+        "apple intelligence",
+        "writing tools"
+      ]
+    },
+    {
+      "label": "Spotlight",
+      "where": "Spotlight",
+      "page": "spotlight",
+      "terms": [
+        "spotlight",
+        "search results"
+      ]
+    },
+    {
+      "label": "Accessibility features",
+      "where": "Accessibility",
+      "page": "accessibility",
+      "terms": [
+        "voiceover",
+        "zoom in",
+        "reduce motion",
+        "pointer size",
+        "cursor size",
+        "bigger cursor",
+        "bigger pointer",
+        "increase contrast",
+        "reduce transparency",
+        "color filters",
+        "live captions",
+        "sticky keys",
+        "hearing",
+        "cursor bigger",
+        "pointer bigger",
+        "cursor larger",
+        "pointer larger"
+      ]
+    },
+    {
+      "label": "Apps that open at login",
+      "where": "General › Login Items & Extensions",
+      "page": "login-items",
+      "terms": [
+        "login items",
+        "open at login",
+        "launch at login",
+        "startup apps",
+        "apps at startup",
+        "apps that open when i log in"
+      ]
+    },
+    {
+      "label": "Storage",
+      "where": "General › Storage",
+      "page": "storage",
+      "terms": [
+        "storage",
+        "disk space",
+        "free up space",
+        "free space",
+        "manage storage"
+      ]
+    },
+    {
+      "label": "macOS version and this Mac's details",
+      "where": "General › About",
+      "page": "about",
+      "terms": [
+        "macos version",
+        "what version",
+        "which version",
+        "serial number",
+        "how much memory",
+        "ram",
+        "about this mac"
+      ]
+    },
+    {
+      "label": "This Mac's name",
+      "where": "General › Sharing › Local hostname, or General › About › Name",
+      "page": "about",
+      "terms": [
+        "computer name",
+        "hostname",
+        "rename this mac",
+        "name of this mac",
+        "my mac's name"
+      ]
+    },
+    {
+      "label": "Handoff and Universal Control",
+      "where": "General › AirDrop & Handoff",
+      "page": "airdrop",
+      "terms": [
+        "handoff",
+        "universal control",
+        "continuity camera",
+        "airplay receiver"
+      ]
+    },
+    {
+      "label": "Printers and scanners",
+      "where": "Printers & Scanners",
+      "page": "printers",
+      "terms": [
+        "printer",
+        "scanner",
+        "add a printer"
+      ]
+    },
+    {
+      "label": "Mail, calendar and contacts accounts",
+      "where": "Internet Accounts",
+      "page": "internet-accounts",
+      "terms": [
+        "internet accounts",
+        "add an email account",
+        "calendar account",
+        "contacts account",
+        "exchange account"
+      ]
+    },
+    {
+      "label": "iCloud",
+      "where": "Apple Account › iCloud",
+      "page": "apple-account",
+      "terms": [
+        "icloud",
+        "icloud drive",
+        "icloud storage",
+        "icloud photos",
+        "apple id"
+      ]
+    },
+    {
+      "label": "Wallet and Apple Pay",
+      "where": "Wallet & Apple Pay",
+      "page": "wallet",
+      "terms": [
+        "apple pay",
+        "wallet"
+      ]
+    },
+    {
+      "label": "Touch ID and your login password",
+      "where": "Touch ID & Password",
+      "page": "touch-id",
+      "terms": [
+        "touch id",
+        "fingerprint",
+        "change my password",
+        "change password",
+        "login password",
+        "mac password"
+      ]
+    },
+    {
+      "label": "Users on this Mac",
+      "where": "Users & Groups",
+      "page": "users-groups",
+      "terms": [
+        "add a user",
+        "new user",
+        "another user",
+        "user account"
+      ]
+    },
+    {
+      "label": "Family Sharing",
+      "where": "Family",
+      "page": "family",
+      "terms": [
+        "family sharing",
+        "family members"
+      ]
+    },
+    {
+      "label": "Game Center",
+      "where": "Game Center",
+      "page": "game-center",
+      "terms": [
+        "game center"
+      ]
+    },
+    {
+      "label": "Startup disk",
+      "where": "General › Startup Disk",
+      "page": "startup-disk",
+      "terms": [
+        "startup disk",
+        "boot from"
+      ]
+    },
+    {
+      "label": "Erasing or transferring this Mac",
+      "where": "General › Transfer or Reset",
+      "page": "transfer-reset",
+      "terms": [
+        "erase this mac",
+        "erase my mac",
+        "reset this mac",
+        "reset my mac",
+        "factory reset",
+        "erase all content"
+      ]
     }
   ]
 }
