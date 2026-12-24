@@ -1,7 +1,7 @@
 {
   "pack": "mac-baseline",
-  "version": 11,
-  "issued": "2026-12-23",
+  "version": 12,
+  "issued": "2026-12-24",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
   "source": {
@@ -1216,7 +1216,11 @@
         "mic",
         "watching me",
         "spying on me",
-        "recording me"
+        "recording me",
+        "watching my screen",
+        "what i type",
+        "keystrokes",
+        "control my computer"
       ],
       "effort_minutes": 5,
       "why": "An app that can record your screen, control your Mac or read every file can see all your accounts at once. Most are tools you chose, like a password manager or video calls. An app you don't recognize, or no longer use, shouldn't keep that access.",
@@ -1468,7 +1472,11 @@
         "brightness",
         "dim the screen",
         "automatically adjust brightness",
-        "true tone"
+        "true tone",
+        "too dark",
+        "too bright",
+        "dim",
+        "dimming"
       ]
     },
     {
@@ -1504,7 +1512,11 @@
         "hide the dock",
         "dock size",
         "magnification",
-        "minimize windows"
+        "minimize windows",
+        "app bar",
+        "bar of apps",
+        "bottom bar",
+        "icons at the bottom"
       ]
     },
     {
@@ -1533,7 +1545,10 @@
       "page": "desktop-dock",
       "terms": [
         "default browser",
-        "default web browser"
+        "default web browser",
+        "open links",
+        "links open",
+        "which browser"
       ]
     },
     {
@@ -1660,7 +1675,11 @@
         "spelling",
         "capitalize automatically",
         "smart quotes",
-        "text replacement"
+        "text replacement",
+        "changes my words",
+        "changing my words",
+        "another language keyboard",
+        "add a keyboard"
       ]
     },
     {
@@ -1674,7 +1693,9 @@
         "scroll direction",
         "natural scrolling",
         "gestures",
-        "force click"
+        "force click",
+        "touchpad",
+        "touch pad"
       ]
     },
     {
@@ -1701,7 +1722,12 @@
         "celsius",
         "fahrenheit",
         "first day of the week",
-        "number format"
+        "number format",
+        "spanish",
+        "french",
+        "german",
+        "change language",
+        "display language"
       ]
     },
     {
@@ -1760,7 +1786,9 @@
         "siri",
         "hey siri",
         "apple intelligence",
-        "writing tools"
+        "writing tools",
+        "voice assistant",
+        "assistant"
       ]
     },
     {
@@ -1793,7 +1821,11 @@
         "cursor bigger",
         "pointer bigger",
         "cursor larger",
-        "pointer larger"
+        "pointer larger",
+        "read aloud",
+        "read out loud",
+        "spoken content",
+        "read the screen"
       ]
     },
     {
@@ -1844,7 +1876,10 @@
         "hostname",
         "rename this mac",
         "name of this mac",
-        "my mac's name"
+        "my mac's name",
+        "called",
+        "name on the network",
+        "what my mac is called"
       ]
     },
     {
@@ -1961,7 +1996,11 @@
         "reset this mac",
         "reset my mac",
         "factory reset",
-        "erase all content"
+        "erase all content",
+        "wipe",
+        "sell my mac",
+        "before selling",
+        "give away"
       ]
     }
   ]
