@@ -1,0 +1,131 @@
+{
+  "pack": "email-notices",
+  "version": 1,
+  "issued": "2026-12-24",
+  "publisher": "Three Laws Labs",
+  "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). Categories: credential (#49); sensitive details, mailing lists and forgotten accounts are planned (#70, #71, #72).",
+  "source": "Three Laws Labs, from the founder's own switch to keyless Claude API access on 2026-12-22 (areff-mac #49). Advice links are the providers' own documentation, checked 2026-12-24.",
+  "notices": [
+    {
+      "id": "credential-notices",
+      "version": "1.0",
+      "status": "draft",
+      "category": "credential",
+      "domain": "online-accounts",
+      "applies_to": "account",
+      "title": "Replace keys that expire with keyless sign-in",
+      "action": "Check the expiring key or token from {subject}",
+      "terms": [
+        "api key",
+        "access token",
+        "personal access token",
+        "expiring key",
+        "key rotation",
+        "service account key",
+        "access key",
+        "credential",
+        "keyless",
+        "oidc",
+        "workload identity"
+      ],
+      "effort_minutes": 20,
+      "confirm_label": "I've handled it",
+      "why": "An email saying a key or token is about to expire usually means something you run, like a script or a build pipeline, uses a long-lived secret. Renewing it by hand works until the day it's forgotten, and a leaked key works for anyone until it expires. Many services now let automated jobs sign in with short-lived tokens instead, so there's nothing to rotate or leak.",
+      "check": {
+        "method": "mail-signals",
+        "evidence_levels": [
+          "inferred",
+          "reported"
+        ],
+        "notes": "Matches the subject of emails from the last 90 days against `match.subject`. Doesn't read message bodies, key names or projects. 'I've handled it' is recorded as reported until a newer notice arrives."
+      },
+      "match": {
+        "subject": "\\b(api|access|secret|signing|service[ -]account|personal access|deploy|ssh|gpg|developer)?\\s*(key|token|credential|certificate)s?\\b.{0,60}\\b(expir|rotat|revok|deactivat)|\\b(expir|rotat|revok|deactivat)\\w*\\b.{0,60}\\b(key|token|credential|certificate)s?\\b",
+        "max_age_days": 90
+      },
+      "default": {
+        "steps": [
+          "Find what uses the key or token: a script, an app, or a build pipeline such as GitHub Actions.",
+          "If it's automated, check whether the service offers keyless sign-in (often called OIDC or workload identity federation). If it does, switch to it and delete the old key.",
+          "If it's only you, renew it with the shortest expiry that works, and keep it in your password manager.",
+          "Come back to Areff and choose “I've handled it”."
+        ],
+        "links": []
+      },
+      "providers": {
+        "anthropic.com": {
+          "name": "Claude API (Anthropic)",
+          "steps": [
+            "Find what uses the key: a script, an app, or a build pipeline such as GitHub Actions.",
+            "For anything automated, switch to Workload Identity Federation: the job signs in with a short-lived token from its own platform (GitHub Actions, AWS, Google Cloud and others), so there's no key to rotate or leak. Keys keep working while you move jobs over one at a time.",
+            "Once nothing uses the old key, delete it in the Claude Console.",
+            "Come back to Areff and choose “I've handled it”."
+          ],
+          "links": [
+            {
+              "label": "Claude: Workload Identity Federation",
+              "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation"
+            }
+          ]
+        },
+        "github.com": {
+          "name": "GitHub",
+          "steps": [
+            "Find what uses the token: a script, an app, or a workflow.",
+            "In GitHub Actions, use the built-in GITHUB_TOKEN for the same repository, and OpenID Connect to reach cloud services, instead of a personal access token.",
+            "If you still need a token, use a fine-grained one, limited to the repositories it needs, with an expiry.",
+            "Come back to Areff and choose “I've handled it”."
+          ],
+          "links": [
+            {
+              "label": "GitHub: Security hardening with OpenID Connect",
+              "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments"
+            },
+            {
+              "label": "GitHub: Managing your personal access tokens",
+              "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+            }
+          ]
+        },
+        "google.com": {
+          "name": "Google Cloud",
+          "steps": [
+            "Find what uses the service account key: a script, a server outside Google Cloud, or a build pipeline.",
+            "Switch it to Workload Identity Federation, so it signs in with a short-lived token from its own platform instead of a key file.",
+            "Once nothing uses the key, delete it in the Google Cloud console.",
+            "Come back to Areff and choose “I've handled it”."
+          ],
+          "links": [
+            {
+              "label": "Google Cloud: Workload Identity Federation",
+              "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation"
+            }
+          ]
+        },
+        "amazon.com": {
+          "name": "Amazon Web Services",
+          "steps": [
+            "Find what uses the access key: a script, a server, or a build pipeline.",
+            "For a build pipeline or another cloud, use OIDC federation with an IAM role, which gives it temporary credentials instead of a long-term key.",
+            "Once nothing uses the key, deactivate it, then delete it.",
+            "Come back to Areff and choose “I've handled it”."
+          ],
+          "links": [
+            {
+              "label": "AWS: OIDC federation",
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html"
+            },
+            {
+              "label": "AWS: Secure access keys",
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/securing_access-keys.html"
+            }
+          ]
+        }
+      },
+      "titles": {
+        "todo": "{subject} sent a notice about an expiring key or token{when}",
+        "done": "You handled the notice from {subject}"
+      }
+    }
+  ]
+}
