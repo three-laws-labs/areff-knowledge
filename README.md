@@ -7,7 +7,7 @@ Signed knowledge packs for [Areff](https://github.com/three-laws-labs), Three La
 | Pack | What it defines | Version |
 | --- | --- | --- |
 | [`packs/mac-baseline.json`](packs/mac-baseline.json) | The strongest-protection settings for a Mac: firewall and stealth mode, automatic updates, FileVault, Gatekeeper, System Integrity Protection, screen lock, automatic login, the guest account, remote access and sharing, AirDrop and Time Machine, apps with sensitive permissions, device management, and where everyday settings are in System Settings | 11 |
-| [`packs/email-notices.json`](packs/email-notices.json) | Kinds of email worth a look, recognized by sender and subject only, and what to do about each. First kind: notices that a key or token is expiring, with advice to switch automated jobs to keyless sign-in | 1 |
+| [`packs/email-notices.json`](packs/email-notices.json) | Kinds of email worth a look, recognized by sender and subject only, and what to do about each. Kinds so far: notices that a key or token is expiring (advice: keyless sign-in for automated jobs), and emails with sensitive details: balances and statements, and patient portal notices | 2 |
 
 Each Mac setting names the Foundation control it implements (MAC-01 to MAC-08), how Areff reads it, which states count as protected, the steps for doing it yourself, and the change Areff can offer to make.
 

@@ -1,9 +1,9 @@
 {
   "pack": "email-notices",
-  "version": 1,
+  "version": 2,
   "issued": "2026-12-24",
   "publisher": "Three Laws Labs",
-  "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). Categories: credential (#49); sensitive details, mailing lists and forgotten accounts are planned (#70, #71, #72).",
+  "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). `match.sender_categories`, if given, limits an entry to senders Areff puts in those account categories (\"financial\"). `report_unknown: false` turns off the offer to tell Three Laws Labs, for kinds whose advice doesn't depend on the sender. Categories: credential (#49), sensitive (#70); mailing lists and forgotten accounts are planned (#71, #72).",
   "source": "Three Laws Labs, from the founder's own switch to keyless Claude API access on 2026-12-22 (areff-mac #49). Advice links are the providers' own documentation, checked 2026-12-24.",
   "notices": [
     {
@@ -126,6 +126,105 @@
         "todo": "{subject} sent a notice about an expiring key or token{when}",
         "done": "You handled the notice from {subject}"
       }
+    },
+    {
+      "id": "balance-in-email",
+      "version": "1.0",
+      "status": "draft",
+      "category": "sensitive",
+      "report_unknown": false,
+      "domain": "financial",
+      "applies_to": "account",
+      "title": "Keep balances and statements out of your inbox",
+      "action": "Change how {subject} sends balance and statement alerts",
+      "terms": [
+        "balance in email",
+        "statement email",
+        "account alerts",
+        "balance alert",
+        "bank emails",
+        "credit card balance"
+      ],
+      "effort_minutes": 5,
+      "confirm_label": "I've changed the alerts",
+      "why": "Emails like these can show what you owe or have, and your account details. Anyone who gets into your inbox reads them, and the same inbox can usually reset the account. Most banks can send these alerts in their app instead, or leave the amounts out.",
+      "check": {
+        "method": "mail-signals",
+        "evidence_levels": [
+          "inferred",
+          "reported"
+        ],
+        "notes": "Subjects of emails from financial senders in the last 90 days that point to a balance, statement or payment. Doesn't read amounts or message bodies."
+      },
+      "match": {
+        "subject": "\\b(e-?statements?|statements? (is |are )?(ready|available)|balance|payment (is )?due|minimum payment|available credit|account summary|account alert|transaction alert|large purchase|direct deposit)\\b",
+        "max_age_days": 90,
+        "sender_categories": [
+          "financial"
+        ]
+      },
+      "titles": {
+        "todo": "{subject} emails balances or statements",
+        "done": "You changed how {subject} sends alerts"
+      },
+      "default": {
+        "steps": [
+          "Sign in to the bank or card's app or website directly, not from a link in an email.",
+          "Find its alert or notification settings, and switch balance, statement and transaction alerts to the app (push notifications), or choose alerts without amounts.",
+          "While you're there, turn on 2-step sign-in, preferably with a passkey or an authenticator app rather than text messages.",
+          "Come back to Areff and choose “I've changed the alerts”."
+        ],
+        "links": []
+      },
+      "providers": {}
+    },
+    {
+      "id": "health-portal-email",
+      "version": "1.0",
+      "status": "draft",
+      "category": "sensitive",
+      "report_unknown": false,
+      "domain": "health",
+      "applies_to": "account",
+      "title": "Protect your patient portal",
+      "action": "Protect the patient portal behind {subject}'s emails",
+      "terms": [
+        "mychart",
+        "patient portal",
+        "health portal",
+        "test results",
+        "medical records",
+        "doctor messages"
+      ],
+      "effort_minutes": 5,
+      "confirm_label": "I've protected it",
+      "why": "Patient portals hold your medical records, test results and messages with your doctors. Their emails usually just say something new is waiting, but they show where you get care, and the portal itself can often be reset from the same inbox.",
+      "check": {
+        "method": "mail-signals",
+        "evidence_levels": [
+          "inferred",
+          "reported"
+        ],
+        "notes": "Subjects of emails in the last 90 days that name a patient portal or new results or messages. Doesn't read message bodies."
+      },
+      "match": {
+        "subject": "\\bmychart\\b|\\bpatient portal\\b|\\b(test|lab) results?\\b|\\bafter visit summary\\b|\\bnew message from your (care team|doctor|provider|clinic)\\b",
+        "max_age_days": 90
+      },
+      "titles": {
+        "todo": "{subject} sends patient portal emails",
+        "done": "You protected the portal behind {subject}"
+      },
+      "default": {
+        "steps": [
+          "Sign in to the portal directly (its app, or your provider's website), not from a link in an email.",
+          "In its account or security settings, turn on 2-step verification if it offers it, and use a unique password from your password manager.",
+          "If it lets you choose, turn off email notifications that include details, or keep only “you have a new message”.",
+          "Come back to Areff and choose “I've protected it”."
+        ],
+        "links": []
+      },
+      "providers": {}
     }
   ]
 }
