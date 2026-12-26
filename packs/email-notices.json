@@ -1,9 +1,9 @@
 {
   "pack": "email-notices",
-  "version": 2,
-  "issued": "2026-12-24",
+  "version": 3,
+  "issued": "2026-12-26",
   "publisher": "Three Laws Labs",
-  "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). `match.sender_categories`, if given, limits an entry to senders Areff puts in those account categories (\"financial\"). `report_unknown: false` turns off the offer to tell Three Laws Labs, for kinds whose advice doesn't depend on the sender. Categories: credential (#49), sensitive (#70); mailing lists and forgotten accounts are planned (#71, #72).",
+  "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). `match.sender_categories`, if given, limits an entry to senders Areff puts in those account categories (\"financial\"). `report_unknown: false` turns off the offer to tell Three Laws Labs, for kinds whose advice doesn't depend on the sender. Categories: credential (#49), sensitive (#70), lists (#71); forgotten accounts are planned (#72). A `lists` entry has no subject pattern: `match.list` holds its thresholds, and the app finds mailing lists from Apple Mail's own unsubscribe flags and each sender's List-Unsubscribe header.",
   "source": "Three Laws Labs, from the founder's own switch to keyless Claude API access on 2026-12-22 (areff-mac #49). Advice links are the providers' own documentation, checked 2026-12-24.",
   "notices": [
     {
@@ -221,6 +221,83 @@
           "In its account or security settings, turn on 2-step verification if it offers it, and use a unique password from your password manager.",
           "If it lets you choose, turn off email notifications that include details, or keep only “you have a new message”.",
           "Come back to Areff and choose “I've protected it”."
+        ],
+        "links": []
+      },
+      "providers": {}
+    },
+    {
+      "id": "mailing-lists",
+      "version": "1.0",
+      "status": "draft",
+      "category": "lists",
+      "report_unknown": false,
+      "domain": "email",
+      "applies_to": "mail",
+      "title": "Fewer mailing lists",
+      "action": "Unsubscribe from mailing lists you don't need",
+      "terms": [
+        "unsubscribe",
+        "mailing list",
+        "mailing lists",
+        "newsletter",
+        "newsletters",
+        "marketing email",
+        "promotional email",
+        "promotions",
+        "too much email",
+        "email lists"
+      ],
+      "effort_minutes": 10,
+      "confirm_label": "I've gone through them",
+      "why": "Every list you never read is noise, and noise is where a fake email from a real-looking sender gets missed. Unsubscribing also leaves fewer companies holding a live address for you.",
+      "review": "mailing-lists",
+      "check": {
+        "method": "mail-signals",
+        "evidence_levels": [
+          "inferred",
+          "reported"
+        ],
+        "notes": "Apple Mail's own unsubscribe flags, read status, mailbox (Trash) and dates for the last 90 days, and each sender's List-Unsubscribe header on its newest list email. Spam is left out. Doesn't read subjects or message bodies."
+      },
+      "match": {
+        "list": {
+          "max_age_days": 90,
+          "min_emails": 3,
+          "min_senders": 5,
+          "keep_sender_categories": [
+            "identity",
+            "financial",
+            "health",
+            "government",
+            "carrier",
+            "employment",
+            "home",
+            "vehicle"
+          ],
+          "by_address_domains": [
+            "substack.com",
+            "googlegroups.com",
+            "groups.io",
+            "beehiiv.com",
+            "ghost.io",
+            "medium.com",
+            "convertkit-mail.com",
+            "convertkit-mail2.com",
+            "buttondown.email"
+          ]
+        }
+      },
+      "titles": {
+        "todo": "{count} mailing lists sent you {emails} emails in {days} days",
+        "done": "You went through your mailing lists"
+      },
+      "default": {
+        "steps": [
+          "Open the mailing lists review. Senders whose mail you mostly leave unread or delete come first, then the ones that send the most.",
+          "For each one you don't want, choose Unsubscribe. Areff sends that sender's own one-click request, the same one Mail's Unsubscribe banner uses, and later checks that its mail stopped.",
+          "Senders of bank, health or account mail don't get one-click. Unsubscribe from their marketing on their own page, so their alerts keep coming.",
+          "Come back to Areff and choose “I've gone through them”."
         ],
         "links": []
       },
