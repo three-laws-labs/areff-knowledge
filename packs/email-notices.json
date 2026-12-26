@@ -1,6 +1,6 @@
 {
   "pack": "email-notices",
-  "version": 4,
+  "version": 5,
   "issued": "2026-12-26",
   "publisher": "Three Laws Labs",
   "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). `match.sender_categories`, if given, limits an entry to senders Areff puts in those account categories (\"financial\"). `report_unknown: false` turns off the offer to tell Three Laws Labs, for kinds whose advice doesn't depend on the sender. Categories: credential (#49), sensitive (#70), lists (#71), forgotten (#72). `lists` and `forgotten` entries have no subject pattern: `match.list` or `match.forgotten` holds their thresholds, the app finds mailing lists from Apple Mail's own unsubscribe flags and each sender's List-Unsubscribe header, and old accounts from its account inventory (no email from them in years, while their inbox still gets mail).",
@@ -284,7 +284,12 @@
             "medium.com",
             "convertkit-mail.com",
             "convertkit-mail2.com",
-            "buttondown.email"
+            "buttondown.email",
+            "mailchimpapp.com",
+            "mcsv.net",
+            "ccsend.com",
+            "mlsend.com",
+            "hubspotemail.net"
           ]
         }
       },
