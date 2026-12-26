@@ -1,6 +1,6 @@
 {
   "pack": "mac-baseline",
-  "version": 13,
+  "version": 14,
   "issued": "2026-12-26",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
@@ -1421,7 +1421,7 @@
           "verified",
           "unknown"
         ],
-        "notes": "Read from macOS's Background Task Management list (sfltool dumpbtm, the list behind System Settings › General › Login Items & Extensions) and the launch agent and daemon folders. Each program's code signature says who made it. Apple's own items are counted, not listed. Areff never removes an item itself."
+        "notes": "Read from macOS's Background Task Management store (the list behind System Settings › General › Login Items & Extensions, readable without an administrator) and the launch agent and daemon folders. Each program's code signature says who made it. Apple's own items are counted, not listed. Areff never removes an item itself."
       },
       "default": {
         "steps": [
