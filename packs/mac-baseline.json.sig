@@ -1,4 +1,4 @@
 {
   "key" : "areff-knowledge-2026-12",
-  "signature" : "Rml1paweTXPXw6uNVuRhtGNrqIaAqQgidlu34bqKxFlkTf\/2iIjDYu0WHB+GjYAwGZvic5iwJrdQdbGoAd\/gAQ=="
+  "signature" : "daLfilqwfG7wWv\/KRDzdXhfhjQtob9GWDNHjmZh9uiEm8Pci8ytN4\/MaLYXRBmg4bJ+xnbrzTuGPFGQ+uJrXDQ=="
 }

@@ -1,7 +1,7 @@
 {
   "pack": "mac-baseline",
-  "version": 12,
-  "issued": "2026-12-24",
+  "version": 13,
+  "issued": "2026-12-26",
   "publisher": "Three Laws Labs",
   "about": "Areff's strongest-protection settings for a Mac. Each setting names the Foundation control it comes from, how Areff reads it, which states count as protected, and a change Areff may offer. A change is named by an action id that Areff's signed code already knows; a pack can't add commands. Wording and steps are shown to people as written.",
   "source": {
@@ -1387,6 +1387,70 @@
       }
     },
     {
+      "id": "mac-login-items",
+      "version": "1.0",
+      "control": "MAC-07",
+      "source": "Foundation MAC-07 (apps that start on their own)",
+      "domain": "devices",
+      "applies_to": "this-mac",
+      "title": "Check what starts on its own",
+      "action": "Review the apps and programs that start on their own",
+      "settings_page": "login-items",
+      "review": "login-items",
+      "terms": [
+        "login items",
+        "open at login",
+        "startup apps",
+        "apps at startup",
+        "apps that open at login",
+        "what opens at login",
+        "open when i log in",
+        "background items",
+        "runs in the background",
+        "what runs in the background",
+        "launch agents",
+        "launch daemons",
+        "starts on its own",
+        "start automatically"
+      ],
+      "effort_minutes": 5,
+      "why": "Apps and programs that start when you log in, or run in the background, are how software stays on a Mac. Most are updaters and helpers for apps you use. One you don't recognize, or one left over from an app you removed, is worth switching off.",
+      "check": {
+        "method": "local-system",
+        "evidence_levels": [
+          "verified",
+          "unknown"
+        ],
+        "notes": "Read from macOS's Background Task Management list (sfltool dumpbtm, the list behind System Settings › General › Login Items & Extensions) and the launch agent and daemon folders. Each program's code signature says who made it. Apple's own items are counted, not listed. Areff never removes an item itself."
+      },
+      "default": {
+        "steps": [
+          "Areff lists what starts on its own, with who made each.",
+          "For anything you don't recognize or no longer use, open System Settings › General › Login Items & Extensions and switch it off (or select it and click −).",
+          "Come back to Areff: it checks again."
+        ],
+        "links": [
+          {
+            "label": "Apple: Change Login Items & Extensions settings on Mac",
+            "url": "https://support.apple.com/guide/mac-help/change-login-items-extensions-settings-mtusr003/mac"
+          }
+        ]
+      },
+      "providers": {},
+      "probe": "login_items",
+      "good": [
+        "clear",
+        "none"
+      ],
+      "severity": "low",
+      "titles": {
+        "flagged": "Startup items need a look: {detail}",
+        "clear": "Startup items: {detail}, none look unusual",
+        "none": "Only macOS starts on its own"
+      },
+      "unknown": "what starts on its own"
+    },
+    {
       "id": "mac-device-management",
       "version": "1.0",
       "control": "MAC-07",
@@ -1826,19 +1890,6 @@
         "read out loud",
         "spoken content",
         "read the screen"
-      ]
-    },
-    {
-      "label": "Apps that open at login",
-      "where": "General › Login Items & Extensions",
-      "page": "login-items",
-      "terms": [
-        "login items",
-        "open at login",
-        "launch at login",
-        "startup apps",
-        "apps at startup",
-        "apps that open when i log in"
       ]
     },
     {
