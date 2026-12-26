@@ -1,9 +1,9 @@
 {
   "pack": "email-notices",
-  "version": 3,
+  "version": 4,
   "issued": "2026-12-26",
   "publisher": "Three Laws Labs",
-  "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). `match.sender_categories`, if given, limits an entry to senders Areff puts in those account categories (\"financial\"). `report_unknown: false` turns off the offer to tell Three Laws Labs, for kinds whose advice doesn't depend on the sender. Categories: credential (#49), sensitive (#70), lists (#71); forgotten accounts are planned (#72). A `lists` entry has no subject pattern: `match.list` holds its thresholds, and the app finds mailing lists from Apple Mail's own unsubscribe flags and each sender's List-Unsubscribe header.",
+  "about": "Kinds of email that are worth a look, recognized by sender and subject only (never the message body), and what to do about each. Each entry is a practice (docs/practice-format.md) with a `match`: a subject pattern (case-insensitive regular expression) and how many days back to look. `providers` holds advice for known senders, keyed by the sender's domain; any other sender gets `default` and an offer to tell Three Laws Labs about it (sender domain and category only). `match.sender_categories`, if given, limits an entry to senders Areff puts in those account categories (\"financial\"). `report_unknown: false` turns off the offer to tell Three Laws Labs, for kinds whose advice doesn't depend on the sender. Categories: credential (#49), sensitive (#70), lists (#71), forgotten (#72). `lists` and `forgotten` entries have no subject pattern: `match.list` or `match.forgotten` holds their thresholds, the app finds mailing lists from Apple Mail's own unsubscribe flags and each sender's List-Unsubscribe header, and old accounts from its account inventory (no email from them in years, while their inbox still gets mail).",
   "source": "Three Laws Labs, from the founder's own switch to keyless Claude API access on 2026-12-22 (areff-mac #49). Advice links are the providers' own documentation, checked 2026-12-24.",
   "notices": [
     {
@@ -298,6 +298,70 @@
           "For each one you don't want, choose Unsubscribe. Areff sends that sender's own one-click request, the same one Mail's Unsubscribe banner uses, and later checks that its mail stopped.",
           "Senders of bank, health or account mail don't get one-click. Unsubscribe from their marketing on their own page, so their alerts keep coming.",
           "Come back to Areff and choose “I've gone through them”."
+        ],
+        "links": []
+      },
+      "providers": {}
+    },
+    {
+      "id": "forgotten-accounts",
+      "version": "1.0",
+      "status": "draft",
+      "category": "forgotten",
+      "report_unknown": false,
+      "domain": "online-accounts",
+      "applies_to": "mail",
+      "title": "Accounts you no longer use",
+      "action": "Close or secure old accounts you no longer use",
+      "terms": [
+        "old accounts",
+        "forgotten accounts",
+        "unused accounts",
+        "accounts I don't use",
+        "close my account",
+        "delete my account",
+        "delete old accounts",
+        "accounts I forgot"
+      ],
+      "effort_minutes": 15,
+      "confirm_label": "I've dealt with them",
+      "why": "Accounts you stopped using still hold what you gave them: an address, a card, sometimes bank details or an ID number. An old password there is an easy way in, and nobody is watching for sign-ins.",
+      "review": "old-accounts",
+      "check": {
+        "method": "mail-signals",
+        "evidence_levels": [
+          "inferred",
+          "reported"
+        ],
+        "notes": "Accounts in Areff's inventory with no email from them in 2 years, while the inbox they write to still gets mail. Categories that often hold money or ID details come first. Doesn't read message bodies."
+      },
+      "match": {
+        "forgotten": {
+          "quiet_days": 730,
+          "inbox_active_days": 180,
+          "priority_categories": [
+            "financial",
+            "government",
+            "health",
+            "home",
+            "vehicle",
+            "carrier",
+            "employment",
+            "identity"
+          ]
+        }
+      },
+      "titles": {
+        "todo": "{count} old account{s} may hold money or ID details",
+        "done": "You dealt with your old accounts"
+      },
+      "default": {
+        "steps": [
+          "Open the old accounts review. Accounts that may hold money or ID details come first.",
+          "To close one: go to the service's own website (not a link in an email), sign in, and look in Account or Settings for Close account or Delete account. Remove any saved card or bank account first. Some services only close accounts through their support team.",
+          "To keep one: give it a new password from your password manager, and turn on 2-step sign-in if it offers it.",
+          "If you don't recognize one: don't use links in its emails. Go to its website and try “Forgot password” with your email. If an account exists that you never opened, someone may have used your details: contact the service, and check your credit report if it's a bank or lender.",
+          "Mark each one in the review, so Areff knows it's handled."
         ],
         "links": []
       },
