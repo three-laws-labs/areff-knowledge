@@ -1,9 +1,9 @@
 {
   "pack": "account-help",
-  "version": 1,
+  "version": 2,
   "issued": "2026-12-27",
   "publisher": "Three Laws Labs",
-  "about": "Help through a hacked or breached account (#18): the steps Areff walks a person through, one at a time, and the providers' own pages for each. `steps` run in order. `applies_to` is \"all\", \"inbox\" (only when the account is an email inbox: everything else resets through it) or \"money\" (only when the account, or an account that resets through it, may hold money or ID details: `money_categories`). `link` names a page in the provider's `links`; with no provider page the step says where to look on the service's own site. `providers` are keyed by the account's domain; `mail: true` means the account is an email inbox, and `aliases` are words people use for it (\"gmail\"). `links` at the top level are general pages (credit freezes, identity theft reports) for steps that aren't about one provider. `blast` words the steps that follow the blast radius: accounts that reset through a compromised inbox, and accounts whose password is reused. `start.terms` are lowercase phrases that mean someone thinks an account was hacked, matched as whole phrases with no model. `start.breach_days` is how far back a breach notice email starts a step. Areff never asks for passwords or codes, and never signs in anywhere.",
+  "about": "Help through a hacked or breached account (#18): the steps Areff walks a person through, one at a time, and the providers' own pages for each. `steps` run in order. `applies_to` is \"all\", \"inbox\" (only when the account is an email inbox: everything else resets through it) or \"money\" (only when the account, or an account that resets through it, may hold money or ID details: `money_categories`). `link` names a page in the provider's `links`; with no provider page the step says where to look on the service's own site. `providers` are keyed by the account's domain; `mail: true` means the account is an email inbox, and `aliases` are words people use for it (\"gmail\"). `links` at the top level are general pages (credit freezes, identity theft reports) for steps that aren't about one provider. `sites` maps domains that only send email (no website) to the service's own website, so Open goes straight there: a sender's domain isn't always a website. `blast` words the steps that follow the blast radius: accounts that reset through a compromised inbox, and accounts whose password is reused. `start.terms` are lowercase phrases that mean someone thinks an account was hacked, matched as whole phrases with no model. `start.breach_days` is how far back a breach notice email starts a step. Areff never asks for passwords or codes, and never signs in anywhere.",
   "source": "Three Laws Labs, from areff-mac #18 and the providers' own guidance for hacked accounts: Google (support.google.com/accounts/answer/6294825), Apple (support.apple.com/en-us/102560), Microsoft (support.microsoft.com, how to recover a hacked or compromised Microsoft account) and Yahoo (help.yahoo.com/kb/SLN2080.html). US identity theft steps from IdentityTheft.gov. Links checked 2026-12-27.",
   "start": {
     "terms": [
@@ -14,6 +14,9 @@
       "password was stolen", "password stolen", "password leaked", "sending spam from my", "emails i didn't send"
     ],
     "breach_days": 90
+  },
+  "sites": {
+    "redditmail.com": "reddit.com"
   },
   "money_categories": ["financial", "government", "carrier", "health"],
   "steps": [
